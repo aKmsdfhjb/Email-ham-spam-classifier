@@ -4,7 +4,6 @@ Streamlit application (``app.py``)."""
 from __future__ import annotations
 
 import os
-from functools import lru_cache
 from typing import Any, Dict
 
 from config import INV_LABEL_MAP, LABEL_MAP, MAX_MESSAGE_LENGTH, MODEL_PATH
