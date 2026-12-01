@@ -1,0 +1,138 @@
+{
+  "trained_at_utc": "2026-12-01T15:53:45+00:00",
+  "best_model_name": "multinomial_nb",
+  "best_model_display_name": "Multinomial Naive Bayes",
+  "model_file": "spam_classifier.joblib",
+  "selection_metric": "f1_spam",
+  "test_size": 0.2,
+  "random_state": 42,
+  "n_train": 4125,
+  "n_test": 1032,
+  "final_model_metrics": {
+    "accuracy": 0.9815891472868217,
+    "precision": 0.9823008849557522,
+    "recall": 0.8671875,
+    "f1": 0.921161825726141,
+    "binary_metrics_positive_class": "spam",
+    "precision_ham": 0.9815016322089227,
+    "recall_ham": 0.9977876106194691,
+    "f1_ham": 0.9895776193088316,
+    "precision_spam": 0.9823008849557522,
+    "recall_spam": 0.8671875,
+    "f1_spam": 0.921161825726141,
+    "f1_macro": 0.9553697225174863,
+    "f1_weighted": 0.9810919394846219,
+    "confusion_matrix": [
+      [
+        902,
+        2
+      ],
+      [
+        17,
+        111
+      ]
+    ],
+    "classification_report": {
+      "0": {
+        "precision": 0.9815016322089227,
+        "recall": 0.9977876106194691,
+        "f1-score": 0.9895776193088316,
+        "support": 904.0
+      },
+      "1": {
+        "precision": 0.9823008849557522,
+        "recall": 0.8671875,
+        "f1-score": 0.921161825726141,
+        "support": 128.0
+      },
+      "accuracy": 0.9815891472868217,
+      "macro avg": {
+        "precision": 0.9819012585823375,
+        "recall": 0.9324875553097345,
+        "f1-score": 0.9553697225174863,
+        "support": 1032.0
+      },
+      "weighted avg": {
+        "precision": 0.9816007643325605,
+        "recall": 0.9815891472868217,
+        "f1-score": 0.9810919394846219,
+        "support": 1032.0
+      }
+    },
+    "n_samples": 1032
+  },
+  "all_models": {
+    "multinomial_nb": {
+      "display_name": "Multinomial Naive Bayes",
+      "accuracy": 0.9815891472868217,
+      "precision_spam": 0.9823008849557522,
+      "recall_spam": 0.8671875,
+      "f1_spam": 0.921161825726141,
+      "f1_macro": 0.9553697225174863,
+      "confusion_matrix": [
+        [
+          902,
+          2
+        ],
+        [
+          17,
+          111
+        ]
+      ]
+    },
+    "logistic_regression": {
+      "display_name": "Logistic Regression",
+      "accuracy": 0.9748062015503876,
+      "precision_spam": 0.9047619047619048,
+      "recall_spam": 0.890625,
+      "f1_spam": 0.8976377952755905,
+      "f1_macro": 0.9416365771958063,
+      "confusion_matrix": [
+        [
+          892,
+          12
+        ],
+        [
+          14,
+          114
+        ]
+      ]
+    },
+    "linear_svm": {
+      "display_name": "Support Vector Machine (LinearSVC)",
+      "accuracy": 0.9777131782945736,
+      "precision_spam": 0.9411764705882353,
+      "recall_spam": 0.875,
+      "f1_spam": 0.9068825910931174,
+      "f1_macro": 0.9471121816225081,
+      "confusion_matrix": [
+        [
+          897,
+          7
+        ],
+        [
+          16,
+          112
+        ]
+      ]
+    },
+    "random_forest": {
+      "display_name": "Random Forest",
+      "accuracy": 0.9777131782945736,
+      "precision_spam": 0.9646017699115044,
+      "recall_spam": 0.8515625,
+      "f1_spam": 0.9045643153526971,
+      "f1_macro": 0.9459738746264308,
+      "confusion_matrix": [
+        [
+          900,
+          4
+        ],
+        [
+          19,
+          109
+        ]
+      ]
+    }
+  }
+}

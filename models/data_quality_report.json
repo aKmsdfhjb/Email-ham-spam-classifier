@@ -1,0 +1,65 @@
+{
+  "generated_at_utc": "2026-12-01T15:53:45+00:00",
+  "audit": {
+    "n_rows": 5573,
+    "n_columns": 2,
+    "columns": [
+      "Category",
+      "Message"
+    ],
+    "missing_values": {
+      "Category": 0,
+      "Message": 0
+    },
+    "n_duplicate_rows": 415,
+    "n_empty_messages": 0,
+    "label_counts_raw": {
+      "ham": 4825,
+      "spam": 747,
+      "{\"mode\":\"full\"": 1
+    },
+    "n_invalid_label_rows": 1,
+    "invalid_label_values": [
+      "{\"mode\":\"full\""
+    ]
+  },
+  "label_investigation": {
+    "distinct_values": 3,
+    "findings": [
+      {
+        "raw_value": "ham",
+        "count": 4825,
+        "is_valid_class": true,
+        "handling": "keep as class 'ham'"
+      },
+      {
+        "raw_value": "spam",
+        "count": 747,
+        "is_valid_class": true,
+        "handling": "keep as class 'spam'"
+      },
+      {
+        "raw_value": "{\"mode\":\"full\"",
+        "count": 1,
+        "is_valid_class": false,
+        "handling": "malformed non-label artefact (JSON fragment) \u2014 drop the row; it carries no semantic HAM/SPAM meaning"
+      }
+    ],
+    "policy": "Only exact 'ham'/'spam' labels (case-insensitive) are kept. Any other value indicates a corrupt row and the row is removed."
+  },
+  "cleaning": {
+    "rows_in": 5573,
+    "dropped_missing": 0,
+    "dropped_invalid_labels": 1,
+    "dropped_invalid_label_values": [
+      "{\"mode\":\"full\""
+    ],
+    "dropped_empty_messages": 0,
+    "dropped_duplicates": 415,
+    "rows_out": 5157,
+    "kept_label_counts": {
+      "ham": 4516,
+      "spam": 641
+    }
+  }
+}
