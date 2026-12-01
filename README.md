@@ -1,7 +1,6 @@
 # Email HAM / SPAM Classifier
 
 [![Tests](https://github.com/aKmsdfhjb/Email-ham-spam-classifier/actions/workflows/tests.yml/badge.svg)](https://github.com/aKmsdfhjb/Email-ham-spam-classifier/actions/workflows/tests.yml)
-[![Pages](https://github.com/aKmsdfhjb/Email-ham-spam-classifier/actions/workflows/pages.yml/badge.svg)](https://github.com/aKmsdfhjb/Email-ham-spam-classifier/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 
@@ -12,8 +11,10 @@ saved with Joblib, a Streamlit web application, a CLI predictor, an
 automated test suite with GitHub Actions CI, and a Swiss-editorial portfolio
 website.
 
-> **Portfolio site:** [akmsdfhjb.github.io/Email-ham-spam-classifier](https://akmsdfhjb.github.io/Email-ham-spam-classifier/)
 > **Repository:** [github.com/aKmsdfhjb/Email-ham-spam-classifier](https://github.com/aKmsdfhjb/Email-ham-spam-classifier)
+> **Portfolio site (GitHub Pages):** `https://akmsdfhjb.github.io/Email-ham-spam-classifier/`
+> — the deploy workflow is ready; see §14 for the one-time Pages enablement
+> step that only the repository owner can perform.
 
 ---
 
@@ -357,11 +358,44 @@ Re-running is deterministic (seed 42) — the metrics JSON will match.
 
 The portfolio lives in `docs/` and is deployed by
 [`.github/workflows/pages.yml`](.github/workflows/pages.yml)
-(upload-pages-artifact → deploy-pages). In the repository settings, set
-**Pages → Source: GitHub Actions** once; every push to `main` that touches
-`docs/` republishes the site:
+(upload-pages-artifact → configure-pages → deploy-pages).
+
+**Status — one manual step remains.** GitHub does not allow the workflow
+token to create the *first* Pages site for a repository (verified: the run
+fails with `Create Pages site failed … Resource not accessible by
+integration`). The repository owner must enable it once:
+
+> **Settings → Pages → Source: GitHub Actions**
+
+After that single action, every push to `main` that touches `docs/`
+republishes the site automatically at:
 
 `https://akmsdfhjb.github.io/Email-ham-spam-classifier/`
+
+(Then re-run the failed *Deploy GitHub Pages* workflow from the Actions tab
+— no code changes needed.)
+
+### GitHub Wiki
+
+All 13 wiki pages are maintained as source files in [`wiki/`](wiki/)
+(Home, Project Overview, Dataset Documentation, Data Preprocessing, Model
+Architecture, Training Methodology, Evaluation and Results, Application
+Guide, Installation Guide, Deployment Guide, Troubleshooting, Future
+Improvements, References).
+
+**Status — one manual step remains.** A wiki repository is created by
+GitHub's web UI on the first page (pushing to a non-existent
+`…wiki.git` returns *repository not found* — verified). To publish:
+
+1. Open the repository on GitHub → **Wiki → Create the first page**
+   (title it `Home`, paste `wiki/Home.md`, save),
+2. then push the rest:
+
+```bash
+git clone https://github.com/aKmsdfhjb/Email-ham-spam-classifier.wiki.git
+cp wiki/*.md <clone-dir>/
+cd <clone-dir> && git add -A && git commit -m "Sync wiki pages" && git push
+```
 
 ### Local static preview
 
