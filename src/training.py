@@ -19,7 +19,6 @@ from sklearn.pipeline import Pipeline
 from sklearn.svm import LinearSVC
 
 from config import (
-    LABEL_MAP,
     RANDOM_STATE,
     TEST_SIZE,
     TFIDF_MAX_FEATURES,
@@ -27,7 +26,7 @@ from config import (
     TFIDF_NGRAM_RANGE,
 )
 from src.evaluation import compute_metrics
-from src.preprocessing import encode_labels, load_dataset, clean_dataset
+from src.preprocessing import encode_labels
 
 __all__ = [
     "build_vectorizer",

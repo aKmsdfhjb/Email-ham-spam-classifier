@@ -14,7 +14,6 @@ from datetime import datetime
 
 import streamlit as st
 
-import config
 from src.prediction import (
     ModelNotFoundError,
     MessageValidationError,
@@ -314,7 +313,6 @@ def _classify() -> None:
 def _verdict_html(result: dict) -> str:
     """Render the classified message as an editorial result card."""
     label = result["label"]
-    verdict = "SPAM" if label == "spam" else "HAM"
     verdict_em = "<em>Spam</em>" if label == "spam" else "<em>Ham</em>"
     cls = "spam" if label == "spam" else "ham"
     conf = result["confidence"] * 100
