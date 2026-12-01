@@ -310,6 +310,20 @@ def _classify() -> None:
     )
 
 
+def _pct(value: float) -> str:
+    """Format a 0–100 percentage without ever claiming a round 100.00 %.
+
+    Naive-Bayes probabilities can reach 0.99999…; printing that as
+    ``100.00 %`` would overstate certainty, so boundary values are shown
+    as honest inequalities instead.
+    """
+    if value >= 99.995:
+        return "&gt;99.99%"
+    if value < 0.005:
+        return "&lt;0.01%"
+    return f"{value:.2f}%"
+
+
 def _verdict_html(result: dict) -> str:
     """Render the classified message as an editorial result card."""
     label = result["label"]
@@ -341,13 +355,13 @@ def _verdict_html(result: dict) -> str:
     <div class="result-card {cls}">
         <div class="result-label">Verdict — classification result</div>
         <div class="result-verdict">{verdict_em}</div>
-        <div class="result-conf">CONFIDENCE {conf:.2f}%</div>
+        <div class="result-conf">CONFIDENCE {_pct(conf)}</div>
         <div class="conf-track">
             <div class="conf-fill {cls}" style="width:{conf:.2f}%"></div>
         </div>
         <div class="prob-row">
-            <span>P(HAM) {p_ham:.2f}%</span>
-            <span>P(SPAM) {p_spam:.2f}%</span>
+            <span>P(HAM) {_pct(p_ham)}</span>
+            <span>P(SPAM) {_pct(p_spam)}</span>
         </div>
         <div class="explain">
             <strong>Message:</strong> “{preview}”<br><br>
@@ -500,7 +514,7 @@ if st.session_state.history:
                     <div class="hist-msg">{preview}</div>
                     <div class="hist-meta">
                         <b class="{sp_class}">{label}</b>
-                        &nbsp;·&nbsp; confidence {item['confidence'] * 100:.1f}%
+                        &nbsp;·&nbsp; confidence {_pct(item['confidence'] * 100)}
                         &nbsp;·&nbsp; {item['time']}
                     </div>
                 </div>

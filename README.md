@@ -416,6 +416,11 @@ python -m http.server 4173 --directory docs   # → http://localhost:4173
 All screenshots are real captures of the running application (headless
 Chromium) — not mock-ups.
 
+**Demo video:** [`docs/demo/demo.mp4`](docs/demo/demo.mp4) — a 37-second
+real recording of the portfolio site and the app classifying one spam and
+one ham message. A shot-by-shot recording script (voice-over included) lives
+next to it at [`docs/demo/video_script.md`](docs/demo/video_script.md).
+
 ## 16. Limitations
 
 * **Phishing-style wording can slip through.** The corpus is mostly SMS
