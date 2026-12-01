@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Email HAM / SPAM Classifier — Project Portfolio</title>
+<meta name="description" content="A reproducible scikit-learn pipeline that classifies email/SMS text as HAM or SPAM. TF-IDF, four compared algorithms, verified metrics, Streamlit app.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============================== NAV ============================== -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#top">HAM<span class="accent">/</span>SPAM</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#problem" data-nav="problem">01 Problem</a>
+      <a href="#method" data-nav="method">02 Method</a>
+      <a href="#dataset" data-nav="dataset">03 Dataset</a>
+      <a href="#models" data-nav="models">04 Models</a>
+      <a href="#results" data-nav="results">05 Results</a>
+      <a href="#screens" data-nav="screens">06 Screens</a>
+      <a href="#setup" data-nav="setup">07 Setup</a>
+    </nav>
+    <a class="nav-cta" href="https://github.com/aKmsdfhjb/Email-ham-spam-classifier" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<!-- ============================== HERO ============================== -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="meta-label">Project 001 &nbsp;·&nbsp; Text classification &nbsp;·&nbsp; Python / scikit-learn</p>
+    <h1 class="display">Is it <em>ham</em><br>or <em>spam</em>?</h1>
+    <div class="hero-grid">
+      <p class="lede">
+        A reproducible machine-learning pipeline that reads an email or SMS
+        message and decides whether it is legitimate (<strong>ham</strong>) or
+        unsolicited (<strong>spam</strong>) — trained on a public 5,573-message
+        corpus, evaluated on a held-out test set, and served through a
+        Streamlit web application.
+      </p>
+      <div class="hero-side">
+        <p class="meta-label">Repository</p>
+        <a class="link-ul" href="https://github.com/aKmsdfhjb/Email-ham-spam-classifier" target="_blank" rel="noopener">github.com/aKmsdfhjb/<wbr>Email-ham-spam-classifier</a>
+        <p class="meta-label" style="margin-top:1.1rem">Live application</p>
+        <span class="pending">Streamlit Community Cloud — see §07 Setup</span>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="stat-num">5,157</span><span class="stat-cap">Clean messages</span></div>
+      <div class="stat"><span class="stat-num">4</span><span class="stat-cap">Algorithms compared</span></div>
+      <div class="stat"><span class="stat-num">98.16<span class="pct">%</span></span><span class="stat-cap">Test accuracy</span></div>
+      <div class="stat"><span class="stat-num">92.12<span class="pct">%</span></span><span class="stat-cap">Spam F1-score</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 01 PROBLEM ============================== -->
+<section id="problem">
+  <div class="wrap">
+    <p class="sec-label">01 / Problem statement</p>
+    <div class="two-col">
+      <h2 class="sec-title">Unwanted messages<br>cost attention —<br><em>and money.</em></h2>
+      <div class="prose">
+        <p>
+          Spam and phishing messages flood inboxes and SMS inboxes every day.
+          Filtering them well is a classic supervised learning problem: the
+          words, punctuation and formatting of a message carry strong signals
+          about its intent, but hand-written rules are brittle — spammers
+          adapt within days.
+        </p>
+        <p>
+          This project takes a data-driven approach. Starting from a raw CSV of
+          labelled messages, it audits and cleans the data, compares four
+          established algorithms inside leak-free scikit-learn pipelines, and
+          ships the winner behind a simple interface: paste a message, receive
+          a verdict with a calibrated confidence figure.
+        </p>
+        <p class="note">
+          <span class="meta-label">Scope</span>
+          An educational portfolio project. It does not claim to guarantee the
+          detection of fraudulent messages, and it is not a substitute for a
+          production-grade mail security gateway.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 02 METHOD ============================== -->
+<section id="method">
+  <div class="wrap">
+    <p class="sec-label">02 / How the classifier works</p>
+    <h2 class="sec-title">From raw text<br>to a verdict.</h2>
+
+    <ol class="steps">
+      <li><span class="step-i">01</span><div><h3>Ingest</h3><p>The message string is loaded from the CSV (training) or typed into the app (inference), using portable relative paths.</p></div></li>
+      <li><span class="step-i">02</span><div><h3>Clean &amp; validate</h3><p>Missing rows, malformed labels and exact duplicates are removed; labels are normalised to <code>ham</code>/<code>spam</code>.</p></div></li>
+      <li><span class="step-i">03</span><div><h3>Split</h3><p>Stratified 80/20 train/test split with <code>random_state=42</code> keeps the spam ratio identical in both halves.</p></div></li>
+      <li><span class="step-i">04</span><div><h3>Vectorise</h3><p>TF-IDF (unigrams + bigrams, English stop words, 30k features) converts text into weighted term vectors — fitted on training data only, inside the pipeline, so no test information leaks.</p></div></li>
+      <li><span class="step-i">05</span><div><h3>Compare &amp; select</h3><p>Naive Bayes, Logistic Regression, Linear SVM and Random Forest are trained and scored; the best <strong>spam F1-score</strong> wins.</p></div></li>
+      <li><span class="step-i">06</span><div><h3>Serve</h3><p>The winning pipeline is serialised with Joblib and loaded by the CLI (<code>predict.py</code>) and the Streamlit app (<code>app.py</code>).</p></div></li>
+    </ol>
+
+    <p class="meta-label" style="margin-top:2.6rem">ML architecture — training &amp; inference flow</p>
+    <div class="diagram">
+      <svg viewBox="0 0 1120 300" role="img" aria-label="Architecture diagram: CSV to cleaning to split to TF-IDF to four models to selection to saved pipeline to app">
+        <defs>
+          <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="#141414"></path>
+          </marker>
+        </defs>
+        <g font-family="IBM Plex Mono, ui-monospace, Menlo, monospace" font-size="12" fill="#141414">
+          <!-- boxes -->
+          <rect x="8"   y="60" width="130" height="70" fill="none" stroke="#141414"></rect>
+          <text x="73"  y="90" text-anchor="middle">email.csv</text>
+          <text x="73"  y="110" text-anchor="middle" fill="#D64500">5,573 raw rows</text>
+
+          <rect x="178" y="60" width="140" height="70" fill="none" stroke="#141414"></rect>
+          <text x="248" y="90" text-anchor="middle">Audit + clean</text>
+          <text x="248" y="110" text-anchor="middle" fill="#D64500">5,157 rows kept</text>
+
+          <rect x="368" y="60" width="150" height="70" fill="none" stroke="#141414"></rect>
+          <text x="443" y="90" text-anchor="middle">Stratified split</text>
+          <text x="443" y="110" text-anchor="middle" fill="#D64500">4,125 / 1,032</text>
+
+          <rect x="568" y="60" width="130" height="70" fill="none" stroke="#141414"></rect>
+          <text x="633" y="90" text-anchor="middle">TF-IDF</text>
+          <text x="633" y="110" text-anchor="middle" fill="#D64500">in-pipeline</text>
+
+          <!-- model cluster -->
+          <rect x="748" y="20" width="200" height="150" fill="none" stroke="#141414" stroke-dasharray="4 3"></rect>
+          <text x="848" y="44" text-anchor="middle" fill="#D64500">COMPARE 4 MODELS</text>
+          <text x="762" y="72">· Multinomial NB</text>
+          <text x="762" y="97">· Logistic Regression</text>
+          <text x="762" y="122">· Linear SVM</text>
+          <text x="762" y="147">· Random Forest</text>
+
+          <rect x="998" y="60" width="114" height="70" fill="#141414" stroke="#141414"></rect>
+          <text x="1055" y="90" text-anchor="middle" fill="#F6F3EE">Best F1</text>
+          <text x="1055" y="110" text-anchor="middle" fill="#F6F3EE">→ save .joblib</text>
+
+          <!-- arrows -->
+          <line x1="138" y1="95" x2="174" y2="95" stroke="#141414" marker-end="url(#arw)"></line>
+          <line x1="318" y1="95" x2="364" y2="95" stroke="#141414" marker-end="url(#arw)"></line>
+          <line x1="518" y1="95" x2="564" y2="95" stroke="#141414" marker-end="url(#arw)"></line>
+          <line x1="698" y1="95" x2="744" y2="95" stroke="#141414" marker-end="url(#arw)"></line>
+          <line x1="948" y1="95" x2="994" y2="95" stroke="#141414" marker-end="url(#arw)"></line>
+
+          <!-- serving row -->
+          <rect x="568" y="220" width="130" height="56" fill="none" stroke="#141414"></rect>
+          <text x="633" y="245" text-anchor="middle">spam_classifier</text>
+          <text x="633" y="263" text-anchor="middle">.joblib</text>
+
+          <rect x="748" y="220" width="150" height="56" fill="none" stroke="#141414"></rect>
+          <text x="823" y="245" text-anchor="middle">Streamlit app.py</text>
+          <text x="823" y="263" text-anchor="middle" fill="#D64500">web interface</text>
+
+          <rect x="948" y="220" width="164" height="56" fill="none" stroke="#141414"></rect>
+          <text x="1030" y="245" text-anchor="middle">predict.py</text>
+          <text x="1030" y="263" text-anchor="middle" fill="#D64500">command line</text>
+
+          <path d="M1055 130 L1055 175 L633 175 L633 216" fill="none" stroke="#141414" marker-end="url(#arw)"></path>
+          <line x1="698" y1="248" x2="744" y2="248" stroke="#141414" marker-end="url(#arw)"></line>
+          <line x1="898" y1="248" x2="944" y2="248" stroke="#141414" marker-end="url(#arw)"></line>
+
+          <text x="8" y="200" fill="#D64500">TRAINING — python train.py</text>
+          <text x="8" y="222" fill="rgba(20,20,20,.6)">all metrics recorded in models/metrics.json</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 03 DATASET ============================== -->
+<section id="dataset">
+  <div class="wrap">
+    <p class="sec-label">03 / Dataset overview</p>
+    <div class="two-col">
+      <div>
+        <h2 class="sec-title">A raw CSV,<br>audited before<br><em>anything else.</em></h2>
+        <p class="meta-label" style="margin-top:1.6rem">Source</p>
+        <p class="prose-inline"><code>email.csv</code> — the original project dataset, preserved unmodified in the repository root. Columns: <code>Category</code>, <code>Message</code>.</p>
+      </div>
+      <div>
+        <table class="data-table">
+          <thead><tr><th>Property</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Raw rows</td><td class="num">5,573</td></tr>
+            <tr><td>Missing values</td><td class="num">0</td></tr>
+            <tr><td>Duplicate rows</td><td class="num">415</td></tr>
+            <tr><td>Invalid label rows</td><td class="num">1</td></tr>
+            <tr><td>Ham / spam (raw)</td><td class="num">4,825 / 747</td></tr>
+            <tr><td>Clean rows</td><td class="num">5,157</td></tr>
+            <tr><td>Train / test</td><td class="num">4,125 / 1,032</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p class="meta-label">Investigation — the unexpected third Category value</p>
+      <p>
+        Besides <code>ham</code> and <code>spam</code>, the raw file contains
+        exactly one row whose <code>Category</code> is
+        <code>{"mode":"full"</code> with <code>Message</code> =
+        <code>isActive:false}</code> — a JSON configuration fragment
+        accidentally appended during an export. It is <strong>not</strong> a
+        third class and carries no labelling semantics, so the cleaning step
+        <strong>drops the row</strong> instead of silently mapping it to ham or
+        spam. The full audit is machine-readable in
+        <code>models/data_quality_report.json</code>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 04 MODELS ============================== -->
+<section id="models">
+  <div class="wrap">
+    <p class="sec-label">04 / Model comparison</p>
+    <h2 class="sec-title">Four algorithms,<br>one selection rule.</h2>
+    <p class="prose narrow">
+      Every candidate runs inside an identical <code>Pipeline</code>
+      (TF-IDF → classifier) on the same stratified split. The winner is the
+      model with the highest <strong>spam-class F1-score</strong> — the right
+      criterion when catching spam matters more than raw accuracy.
+    </p>
+
+    <table class="model-table">
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Accuracy</th>
+          <th>Spam precision</th>
+          <th>Spam recall</th>
+          <th>Spam F1</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="winner">
+          <td>Multinomial Naive Bayes <span class="tag">Selected</span></td>
+          <td class="num">98.16%</td><td class="num">98.23%</td><td class="num">86.72%</td><td class="num">92.12%</td>
+        </tr>
+        <tr>
+          <td>Support Vector Machine (LinearSVC)</td>
+          <td class="num">97.77%</td><td class="num">94.12%</td><td class="num">87.50%</td><td class="num">90.69%</td>
+        </tr>
+        <tr>
+          <td>Random Forest</td>
+          <td class="num">97.77%</td><td class="num">96.46%</td><td class="num">85.16%</td><td class="num">90.46%</td>
+        </tr>
+        <tr>
+          <td>Logistic Regression</td>
+          <td class="num">97.48%</td><td class="num">90.48%</td><td class="num">89.06%</td><td class="num">89.76%</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="table-note">
+      Held-out test set, n = 1,032 · discriminative learners use
+      <code>class_weight="balanced"</code> (spam ≈ 12% of rows) · numbers
+      generated by <code>python train.py</code>, reproduced in
+      <code>models/metrics.json</code>.
+    </p>
+  </div>
+</section>
+
+<!-- ============================== 05 RESULTS ============================== -->
+<section id="results">
+  <div class="wrap">
+    <p class="sec-label">05 / Evaluation results</p>
+    <div class="two-col">
+      <div>
+        <h2 class="sec-title">Verified on<br>1,032 unseen<br><em>messages.</em></h2>
+        <p class="prose">
+          The selected Multinomial Naive Bayes model was evaluated once on the
+          untouched test split. Of 128 real spam messages it caught 111 and
+          missed 17; of 904 ham messages it wrongly flagged 2.
+        </p>
+        <p class="note">
+          <span class="meta-label">Honesty note</span>
+          Every figure on this page comes from an actual training run committed
+          with the repository — nothing is rounded up, estimated or invented.
+        </p>
+      </div>
+      <div>
+        <p class="meta-label">Confusion matrix — test set</p>
+        <table class="cm-table">
+          <thead><tr><th></th><th>Pred. ham</th><th>Pred. spam</th></tr></thead>
+          <tbody>
+            <tr><th>Actual ham</th><td class="cm-cell">902</td><td class="cm-cell fp">2</td></tr>
+            <tr><th>Actual spam</th><td class="cm-cell fn">17</td><td class="cm-cell tp">111</td></tr>
+          </tbody>
+        </table>
+        <p class="meta-label" style="margin-top:1.4rem">Classification report</p>
+        <table class="data-table">
+          <thead><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead>
+          <tbody>
+            <tr><td>Ham</td><td class="num">98.15%</td><td class="num">99.78%</td><td class="num">98.96%</td></tr>
+            <tr><td>Spam</td><td class="num">98.23%</td><td class="num">86.72%</td><td class="num">92.12%</td></tr>
+            <tr><td>Macro avg</td><td class="num">98.19%</td><td class="num">93.25%</td><td class="num">95.54%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 06 SCREENS ============================== -->
+<section id="screens">
+  <div class="wrap">
+    <p class="sec-label">06 / Application screenshots</p>
+    <h2 class="sec-title">The interface.</h2>
+    <div class="shots">
+      <figure class="shot wide">
+        <img src="screenshots/app-home.png" alt="Streamlit app landing state with message input and examples" loading="lazy">
+        <figcaption>Fig. 01 — Landing state · message input, examples, empty result panel</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/app-spam.png" alt="Streamlit app classifying a spam message" loading="lazy">
+        <figcaption>Fig. 02 — Spam verdict with confidence and probabilities</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/app-history.png" alt="Streamlit app showing a ham verdict and session history" loading="lazy">
+        <figcaption>Fig. 03 — Ham verdict with in-session classification history</figcaption>
+      </figure>
+      <figure class="shot mobile">
+        <img src="screenshots/app-mobile.png" alt="Streamlit app on a mobile viewport" loading="lazy">
+        <figcaption>Fig. 04 — Responsive layout at 390&nbsp;px</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 07 SETUP ============================== -->
+<section id="setup">
+  <div class="wrap">
+    <p class="sec-label">07 / Technology &amp; installation</p>
+    <div class="two-col">
+      <div>
+        <h2 class="sec-title">Run it in<br>three commands.</h2>
+        <div class="code-block">
+          <div class="code-head">
+            <span>terminal</span>
+            <button type="button" id="copy-btn" data-copy="git clone https://github.com/aKmsdfhjb/Email-ham-spam-classifier.git&#10;cd Email-ham-spam-classifier&#10;pip install -r requirements.txt&#10;python train.py&#10;streamlit run app.py">Copy</button>
+          </div>
+<pre><code>git clone https://github.com/aKmsdfhjb/Email-ham-spam-classifier.git
+cd Email-ham-spam-classifier
+pip install -r requirements.txt
+python train.py            <span class="c-muted"># trains + saves models/spam_classifier.joblib</span>
+streamlit run app.py       <span class="c-muted"># http://localhost:8501</span></code></pre>
+        </div>
+        <p class="prose" style="margin-top:1.2rem">
+          Requires Python 3.10+. Tests: <code>python -m pytest tests/ -v</code>.
+          Full instructions — including Streamlit Community Cloud and GitHub
+          Pages deployment — live in the
+          <a class="link-ul" href="https://github.com/aKmsdfhjb/Email-ham-spam-classifier#readme" target="_blank" rel="noopener">README</a>.
+        </p>
+      </div>
+      <div>
+        <p class="meta-label">Technology stack</p>
+        <ul class="stack">
+          <li><span>Language</span><b>Python 3.10+</b></li>
+          <li><span>ML</span><b>scikit-learn</b></li>
+          <li><span>Data</span><b>pandas · NumPy</b></li>
+          <li><span>Serialisation</span><b>Joblib</b></li>
+          <li><span>Web app</span><b>Streamlit</b></li>
+          <li><span>Tests</span><b>pytest · GitHub Actions</b></li>
+          <li><span>Frontend</span><b>HTML · CSS · JS</b></li>
+          <li><span>License</span><b>MIT</b></li>
+        </ul>
+        <p class="meta-label" style="margin-top:1.6rem">Repository</p>
+        <a class="link-ul big" href="https://github.com/aKmsdfhjb/Email-ham-spam-classifier" target="_blank" rel="noopener">aKmsdfhjb/Email-ham-spam-classifier ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="f-brand">HAM<span class="accent">/</span>SPAM — Email classifier</p>
+      <p class="f-line">Educational portfolio project · MIT License · Dataset preserved from the original repository.</p>
+    </div>
+    <div class="f-right">
+      <p class="f-line">Developer — <a href="https://github.com/aKmsdfhjb" target="_blank" rel="noopener">aKmsdfhjb</a></p>
+      <p class="f-line">Serif: Playfair Display (SIL OFL) · <span id="year">2026</span></p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
