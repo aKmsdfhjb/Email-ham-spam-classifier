@@ -39,8 +39,13 @@ flowchart LR
 
 One-time setup: **Settings → Pages → Source: GitHub Actions**.
 
-After that every merge to `main` republishes automatically. Verified URL:
-`https://akmsdfhjb.github.io/Email-ham-spam-classifier/`
+> **Current status:** the workflow is committed and green-checked for
+> everything except site creation — GitHub blocks workflow tokens from
+> creating the *first* Pages site (`Resource not accessible by
+> integration`, verified on run 46692137806). After the one-time setting
+> above, re-run the *Deploy GitHub Pages* workflow; every later merge to
+> `main` republishes automatically at the target URL:
+> `https://akmsdfhjb.github.io/Email-ham-spam-classifier/`
 
 Local preview:
 
