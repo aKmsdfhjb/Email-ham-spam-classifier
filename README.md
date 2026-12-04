@@ -416,10 +416,10 @@ python -m http.server 4173 --directory docs   # → http://localhost:4173
 All screenshots are real captures of the running application (headless
 Chromium) — not mock-ups.
 
-**Demo video:** [`docs/demo/demo.mp4`](docs/demo/demo.mp4) — a 37-second
-real recording of the portfolio site and the app classifying one spam and
-one ham message. A shot-by-shot recording script (voice-over included) lives
-next to it at [`docs/demo/video_script.md`](docs/demo/video_script.md).
+**Demo video:** A recording is not currently included in the repository. Use the
+platform-specific storyboard and 40–45 second capture script in
+[client-kit/demo-script.md](client-kit/demo-script.md) to record the live app
+and portfolio after deployment. Do not present screenshots as a live demo.
 
 ## 16. Limitations
 
@@ -458,6 +458,22 @@ next to it at [`docs/demo/video_script.md`](docs/demo/video_script.md).
   [pandas](https://pandas.pydata.org/),
   [Streamlit](https://streamlit.io/) and
   [pytest](https://docs.pytest.org/).
+
+## 19. Freelance portfolio publishing kit
+
+Platform-ready case-study copy is maintained in [client-kit/](client-kit/):
+
+* [Fiverr portfolio project](client-kit/fiverr.md)
+* [Upwork portfolio project](client-kit/upwork.md)
+* [Contra case study](client-kit/contra.md)
+* [Demo recording script](client-kit/demo-script.md)
+* [Launch checklist](client-kit/launch-checklist.md)
+
+**Publishing note:** this repository is currently private. Before sharing it
+with prospective clients, review the launch checklist and explicitly change
+repository visibility to public if you want anyone to access the code. The
+GitHub Pages and Streamlit URLs must be tested and filled in only after their
+first deployments succeed.
 
 ---
 
